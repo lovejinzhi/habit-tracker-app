@@ -368,15 +368,71 @@ eas build --platform ios --profile production
     "preview": {
       "android": {
         "buildType": "apk"
-      }
+      },
+      "autoIncrement": true
     },
     "production": {
       "android": {
         "buildType": "app-bundle"
-      }
+      },
+      "autoIncrement": true
     }
   }
 }
+```
+
+### 5. 版本管理
+
+项目版本号由以下文件控制：
+
+| 文件           | 字段                  | 说明                                         |
+| -------------- | --------------------- | -------------------------------------------- |
+| `package.json` | `version`             | npm 包版本                                   |
+| `app.json`     | `expo.version`        | 显示版本（如 "2.0.0"）                       |
+| `app.json`     | `android.versionCode` | Android 内部版本号（整数，每次发布必须递增） |
+
+`eas.json` 中的 `autoIncrement: true` 会在每次构建时自动递增 `versionCode`。
+
+### 6. 一键发布脚本
+
+项目提供了 PowerShell 发布脚本 `release.ps1`，可一键完成版本更新、Git 提交和构建：
+
+```powershell
+# 小版本更新 (2.0.0 → 2.0.1)
+.\release.ps1 patch
+
+# 中版本更新 (2.0.0 → 2.1.0)
+.\release.ps1 minor
+
+# 大版本更新 (2.0.0 → 3.0.0)
+.\release.ps1 major
+```
+
+脚本会自动执行：
+
+1. ✅ 更新 `package.json` 版本号
+2. ✅ 同步更新 `app.json` 版本号
+3. ✅ 更新 `README.md` 版本徽章
+4. ✅ 提交到 Git 并创建版本标签
+5. ✅ 推送到 GitHub
+6. ✅ 启动 EAS Build 构建 APK
+
+### 7. 手动更新版本
+
+如果不使用脚本，也可以手动更新：
+
+```bash
+# 更新 package.json 版本
+npm version patch  # 或 minor / major
+
+# 然后手动修改 app.json 中的 version 字段
+# 提交并推送
+git add .
+git commit -m "release: v2.0.1"
+git push
+
+# 构建
+eas build --platform android --profile preview
 ```
 
 ---
