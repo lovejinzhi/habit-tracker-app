@@ -8,10 +8,10 @@
 
 ## 📥 下载安装
 
-| 平台        | 下载方式                                                                          |
-| ----------- | --------------------------------------------------------------------------------- |
-| **Android** | [📦 下载 APK](https://github.com/YOUR_USERNAME/habit-tracker-app/releases/latest) |
-| **iOS**     | 暂未上架 App Store，可通过 Expo Go 扫码体验                                       |
+| 平台        | 下载方式                                                                       |
+| ----------- | ------------------------------------------------------------------------------ |
+| **Android** | [📦 下载 APK](https://github.com/lovejinzhi/habit-tracker-app/releases/latest) |
+| **iOS**     | 暂未上架 App Store，可通过 Expo Go 扫码体验                                    |
 
 > 💡 请将上方链接中的 `YOUR_USERNAME` 替换为你的 GitHub 用户名
 
@@ -494,5 +494,6 @@ MIT License
 ---
 
 **用心陪伴你的每一个小进步 💚**
-#   h a b i t - t r a c k e r - a p p  
+#   h a b i t - t r a c k e r - a p p 
+ 
  
